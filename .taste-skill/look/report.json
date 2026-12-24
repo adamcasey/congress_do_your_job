@@ -6,31 +6,15 @@
    "height": 900,
    "width": 1440,
    "reduced": false,
-   "scroll": 5048,
-   "firstBytes": 1172778,
-   "samples": 111,
+   "scroll": 2934,
+   "firstBytes": 1100809,
+   "samples": 115,
    "shape": {
     "type": [
-     76,
+     56,
      500,
      96,
      -30
-    ],
-    "fill": [
-     21,
-     23,
-     28
-    ],
-    "bands": [
-     56,
-     692,
-     980,
-     1738,
-     2300,
-     3046,
-     3822,
-     4583,
-     5286
     ],
     "menu": [
      [
@@ -65,143 +49,75 @@
      ]
     ],
     "heading": [
-     11,
-     20,
-     42,
-     16
+     25,
+     17,
+     51,
+     6
     ],
-    "media": [
-     58,
-     13,
-     31,
-     51
-    ],
+    "media": null,
     "action": [
-     11,
-     53,
-     16,
-     5
+     25,
+     12,
+     10,
+     2
     ],
-    "rhythm": [
-     71,
-     32,
-     84,
-     62,
-     83,
-     86
-    ],
+    "rhythm": [],
     "tones": [
-     29,
-     28,
-     29,
-     28,
-     27,
-     29,
-     29,
-     27,
-     28,
-     23,
-     20,
-     24,
-     28,
-     26,
-     29,
-     24,
-     20,
-     26,
      30,
      29,
-     31,
-     31,
+     28,
      30,
-     32
+     30,
+     30,
+     30,
+     29,
+     29,
+     29,
+     30,
+     30,
+     30,
+     28,
+     28,
+     29,
+     29,
+     30,
+     29,
+     29,
+     29,
+     29,
+     29,
+     30
     ],
     "accent": null
    },
-   "controls": 34,
-   "findings": [
-    {
-     "level": "review",
-     "code": "triplet",
-     "where": "main:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1)",
-     "what": "Three equal blocks. Could the work or a comparison explain this better?"
-    },
-    {
-     "level": "review",
-     "code": "triplet",
-     "where": "main:nth-of-type(1) > section:nth-of-type(5) > div:nth-of-type(1)",
-     "what": "Three equal blocks. Could the work or a comparison explain this better?"
-    },
-    {
-     "level": "review",
-     "code": "triplet",
-     "where": "main:nth-of-type(1) > section:nth-of-type(7) > div:nth-of-type(1)",
-     "what": "Three equal blocks. Could the work or a comparison explain this better?"
-    },
-    {
-     "level": "review",
-     "code": "triplet",
-     "where": "main:nth-of-type(1) > section:nth-of-type(8) > div:nth-of-type(1) > div:nth-of-type(1)",
-     "what": "Three equal blocks. Could the work or a comparison explain this better?"
-    },
-    {
-     "level": "review",
-     "code": "resource",
-     "where": "browser",
-     "what": "Fetch returned HTTP 500. Check the network panel."
-    }
-   ],
-   "counts": {
-    "triplet": 4
-   },
-   "inspectMs": 326,
+   "controls": 23,
+   "findings": [],
+   "counts": {},
+   "inspectMs": 290,
    "image": "desktop.jpg",
    "frames": [
     0,
-    436,
-    871,
-    1307,
-    1743,
-    2178,
-    2614,
-    3050,
-    3485,
-    3921,
-    4357,
-    4612,
-    5048
+    587,
+    1174,
+    1760,
+    2347,
+    2934
    ],
-   "elapsedMs": 1599
+   "elapsedMs": 650
   },
   {
    "height": 844,
    "width": 390,
    "reduced": false,
-   "scroll": 7636,
-   "firstBytes": 202238,
-   "samples": 107,
+   "scroll": 4341,
+   "firstBytes": 178240,
+   "samples": 111,
    "shape": {
     "type": [
      28,
      500,
      96,
      -30
-    ],
-    "fill": [
-     21,
-     23,
-     28
-    ],
-    "bands": [
-     56,
-     963,
-     1521,
-     2577,
-     3090,
-     4028,
-     5184,
-     6265,
-     7262
     ],
     "menu": [
      [
@@ -213,85 +129,47 @@
     ],
     "heading": [
      5,
-     11,
+     18,
      90,
-     6
+     3
     ],
-    "media": [
-     5,
-     53,
-     90,
-     52
-    ],
+    "media": null,
     "action": [
      5,
-     36,
-     58,
-     6
+     13,
+     35,
+     2
     ],
-    "rhythm": [
-     107,
-     66,
-     125,
-     61,
-     111,
-     137
-    ]
+    "rhythm": []
    },
-   "controls": 30,
-   "findings": [
-    {
-     "level": "review",
-     "code": "triplet",
-     "where": "main:nth-of-type(1) > section:nth-of-type(7) > div:nth-of-type(1)",
-     "what": "Three equal blocks. Could the work or a comparison explain this better?"
-    },
-    {
-     "level": "review",
-     "code": "resource",
-     "where": "browser",
-     "what": "Fetch returned HTTP 500. Check the network panel."
-    }
-   ],
-   "counts": {
-    "triplet": 1
-   },
-   "inspectMs": 241,
+   "controls": 19,
+   "findings": [],
+   "counts": {},
+   "inspectMs": 236,
    "image": "phone.jpg",
    "frames": [
     0,
-    709,
-    1417,
-    2126,
-    2835,
-    3544,
-    4252,
-    4961,
-    5670,
-    6379,
-    7087,
-    7636
+    868,
+    1736,
+    2605,
+    3473,
+    4341
    ],
-   "elapsedMs": 1452
+   "elapsedMs": 517
   },
   {
    "height": 768,
    "width": 1024,
    "reduced": false,
-   "scroll": 5370,
-   "firstBytes": 175057,
-   "samples": 111,
+   "scroll": 3061,
+   "firstBytes": 178239,
+   "samples": 115,
    "shape": {
     "type": [
-     66,
+     51,
      500,
      96,
      -30
-    ],
-    "fill": [
-     21,
-     23,
-     28
     ],
     "menu": [
      [
@@ -326,84 +204,40 @@
      ]
     ],
     "heading": [
-     2,
-     24,
-     52,
-     16
-    ],
-    "media": [
-     60,
-     16,
-     38,
-     60
-    ],
-    "action": [
-     2,
-     60,
-     22,
+     14,
+     20,
+     71,
      6
     ],
-    "rhythm": [
-     83,
-     36,
-     104,
-     72,
-     96,
-     100
-    ]
+    "media": null,
+    "action": [
+     14,
+     14,
+     13,
+     3
+    ],
+    "rhythm": []
    },
-   "controls": 34,
-   "findings": [
-    {
-     "level": "review",
-     "code": "triplet",
-     "where": "main:nth-of-type(1) > section:nth-of-type(5) > div:nth-of-type(1)",
-     "what": "Three equal blocks. Could the work or a comparison explain this better?"
-    },
-    {
-     "level": "review",
-     "code": "triplet",
-     "where": "main:nth-of-type(1) > section:nth-of-type(7) > div:nth-of-type(1)",
-     "what": "Three equal blocks. Could the work or a comparison explain this better?"
-    },
-    {
-     "level": "review",
-     "code": "triplet",
-     "where": "main:nth-of-type(1) > section:nth-of-type(8) > div:nth-of-type(1) > div:nth-of-type(1)",
-     "what": "Three equal blocks. Could the work or a comparison explain this better?"
-    },
-    {
-     "level": "review",
-     "code": "resource",
-     "where": "browser",
-     "what": "Fetch returned HTTP 500. Check the network panel."
-    }
-   ],
-   "counts": {
-    "triplet": 3
-   },
-   "inspectMs": 206,
+   "controls": 23,
+   "findings": [],
+   "counts": {},
+   "inspectMs": 172,
    "image": "1024x768.jpg",
-   "elapsedMs": 238
+   "elapsedMs": 204
   },
   {
    "height": 1024,
    "width": 768,
    "reduced": false,
-   "scroll": 5510,
-   "firstBytes": 208171,
-   "samples": 111,
+   "scroll": 2816,
+   "firstBytes": 178239,
+   "samples": 115,
    "shape": {
     "type": [
-     49,
+     38,
      500,
      96,
      -30
-    ],
-    "fill": [
-     21,
-     23,
-     28
     ],
     "menu": [
      [
@@ -439,83 +273,39 @@
     ],
     "heading": [
      3,
-     17,
-     50,
-     9
+     15,
+     95,
+     4
     ],
-    "media": [
-     61,
-     12,
-     37,
-     45
-    ],
+    "media": null,
     "action": [
      3,
-     41,
-     30,
-     5
+     10,
+     18,
+     2
     ],
-    "rhythm": [
-     62,
-     26,
-     86,
-     54,
-     76,
-     82
-    ]
+    "rhythm": []
    },
-   "controls": 34,
-   "findings": [
-    {
-     "level": "review",
-     "code": "triplet",
-     "where": "main:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1)",
-     "what": "Three equal blocks. Could the work or a comparison explain this better?"
-    },
-    {
-     "level": "review",
-     "code": "triplet",
-     "where": "main:nth-of-type(1) > section:nth-of-type(7) > div:nth-of-type(1)",
-     "what": "Three equal blocks. Could the work or a comparison explain this better?"
-    },
-    {
-     "level": "review",
-     "code": "triplet",
-     "where": "main:nth-of-type(1) > section:nth-of-type(8) > div:nth-of-type(1) > div:nth-of-type(1)",
-     "what": "Three equal blocks. Could the work or a comparison explain this better?"
-    },
-    {
-     "level": "review",
-     "code": "resource",
-     "where": "browser",
-     "what": "Fetch returned HTTP 500. Check the network panel."
-    }
-   ],
-   "counts": {
-    "triplet": 3
-   },
-   "inspectMs": 202,
+   "controls": 23,
+   "findings": [],
+   "counts": {},
+   "inspectMs": 167,
    "image": "768x1024.jpg",
-   "elapsedMs": 232
+   "elapsedMs": 200
   },
   {
    "height": 720,
    "width": 320,
    "reduced": true,
-   "scroll": 8276,
-   "firstBytes": 191596,
-   "samples": 107,
+   "scroll": 5207,
+   "firstBytes": 178239,
+   "samples": 111,
    "shape": {
     "type": [
      28,
      500,
      96,
      -30
-    ],
-    "fill": [
-     21,
-     23,
-     28
     ],
     "menu": [
      [
@@ -527,50 +317,32 @@
     ],
     "heading": [
      6,
-     13,
+     21,
      88,
-     7
+     4
     ],
-    "media": [
-     6,
-     66,
-     88,
-     49
-    ],
+    "media": null,
     "action": [
-     6,
-     45,
-     71,
-     7
+     53,
+     47,
+     36,
+     4
     ],
-    "rhythm": [
-     118,
-     78,
-     162,
-     71,
-     130,
-     168
-    ]
+    "rhythm": []
    },
-   "controls": 30,
+   "controls": 19,
    "findings": [
     {
      "level": "review",
-     "code": "triplet",
-     "where": "main:nth-of-type(1) > section:nth-of-type(8) > div:nth-of-type(1) > div:nth-of-type(1)",
-     "what": "Three equal blocks. Could the work or a comparison explain this better?"
-    },
-    {
-     "level": "review",
-     "code": "resource",
-     "where": "browser",
-     "what": "Fetch returned HTTP 500. Check the network panel."
+     "code": "reflow",
+     "where": "page",
+     "what": "With 20px default type, page extends by 8px. Open reflow-20.jpg. Wrap the group before shrinking text."
     }
    ],
    "counts": {
-    "triplet": 1
+    "reflow": 2
    },
-   "inspectMs": 210,
+   "inspectMs": 199,
    "image": "320x720.jpg",
    "reflow": [
     {
@@ -581,20 +353,25 @@
     {
      "standard": 20,
      "root": 20,
-     "extra": 0
+     "extra": 8,
+     "image": "reflow-20.jpg"
     },
     {
      "standard": 32,
      "root": 32,
-     "extra": 0
+     "extra": 203,
+     "across": {
+      "where": "h1 near 304px",
+      "y": 304
+     },
+     "image": "reflow-32.jpg"
     }
    ],
-   "elapsedMs": 441
+   "elapsedMs": 461
   }
  ],
- "readyMs": 389,
- "sampledMs": 4352,
- "elapsedMs": 4629,
- "page": "page.jpg",
+ "readyMs": 360,
+ "sampledMs": 2392,
+ "elapsedMs": 2595,
  "overview": "overview.jpg"
 }
