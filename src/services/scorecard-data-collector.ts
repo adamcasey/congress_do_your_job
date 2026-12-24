@@ -70,7 +70,9 @@ async function fetchAndAssemble(
     getMemberCosponsoredLegislation(bioguideId, { limit: 250 }),
   ]);
 
-  const chamberRaw = (member.chamber as string) ?? member.terms?.item?.at(-1)?.chamber ?? "";
+  // /member detail returns terms as an array; /member list wraps it as {item: [...]}. Handle both.
+  const termList = (Array.isArray(member.terms) ? member.terms : member.terms?.item ?? []) as Array<{ chamber?: string }>;
+  const chamberRaw = (member.chamber as string) ?? termList.at(-1)?.chamber ?? "";
   const isHouse = chamberRaw.toLowerCase().includes("house");
   const chamber: "House" | "Senate" = isHouse ? "House" : "Senate";
 
