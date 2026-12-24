@@ -60,6 +60,7 @@ export function WaitlistForm() {
           <input
             type="email"
             name="email"
+            aria-label="Email address"
             placeholder="Enter your email"
             value={email}
             onChange={handleEmailChange}

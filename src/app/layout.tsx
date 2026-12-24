@@ -5,6 +5,7 @@ import { ClerkProvider } from "@/components/providers/ClerkProvider";
 import { Navbar } from "@/components/Navbar";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import Footer from "@/components/Footer";
+import { editorialFont } from "@/styles/fonts";
 
 export const metadata: Metadata = {
   title: "Congress Do Your Job",
@@ -40,8 +41,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body>
+    <html lang="en" className={editorialFont.variable}>
+      <body className={editorialFont.className}>
         <ClerkProvider>
           <QueryProvider>
             <Navbar />

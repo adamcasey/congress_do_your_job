@@ -3,25 +3,36 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --paper: #f3eee2;
+  --paper-2: #ffffff;
+  --ink: #15171c;
+  --ink-2: #44423d;
+  --ink-3: #6b6558;
+  --rule: #d9d2c2;
+  --rule-soft: #ece6d5;
+  --mark: #15171c;
+  --accent: #b14627;
+  --positive: #3b6b4e;
+  --background: var(--paper);
+  --foreground: var(--ink);
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--font-editorial), "Instrument Sans", system-ui, sans-serif;
+  font-feature-settings: "ss01", "ss02";
+  -webkit-font-smoothing: antialiased;
 }
 
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+  .font-editorial { font-family: var(--font-editorial), "Instrument Sans", system-ui, sans-serif; }
+  .ts-display {
+    font-family: var(--font-editorial), "Instrument Sans", system-ui, sans-serif;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 0.96;
   }
 }
