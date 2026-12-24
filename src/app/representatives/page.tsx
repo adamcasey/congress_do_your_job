@@ -1,6 +1,5 @@
 import { BackButton } from "@/components/ui";
 import { RepresentativeLookup } from "@/components/representatives/RepresentativeLookup";
-import { freePressFont } from "@/styles/fonts";
 
 export const metadata = {
   title: "Find Your Representatives - Congress Do Your Job",
@@ -9,32 +8,30 @@ export const metadata = {
 
 export default function RepresentativesPage() {
   return (
-    <main className="min-h-screen bg-gradient-to-br from-[#e4f0f9] via-[#e4f0f9] to-[#fde3e0]">
-      <div className="mx-auto max-w-5xl px-4 sm:px-6 py-12 md:py-16">
-        <BackButton href="/">Back to Dashboard</BackButton>
+    <main className="min-h-screen bg-[var(--paper)]">
+      <section className="mx-auto max-w-5xl px-5 py-12 md:py-16">
+        <BackButton href="/">Back to home</BackButton>
 
-        <header className="mb-10 mt-8 text-center">
-          <h1
-            className={`${freePressFont.className} text-3xl leading-tight tracking-tight text-slate-900 sm:text-4xl md:text-5xl lg:text-6xl mb-4`}
-          >
-            Find Your Representatives
+        <header className="mt-8 border-b border-[var(--rule)] pb-10">
+          <h1 className="ts-display text-[clamp(2rem,6vw,4.25rem)] text-[var(--ink)] break-words">
+            Your representatives.
           </h1>
-          <h3 className="mx-auto max-w-2xl text-lg text-slate-600 text-balance">
-            <span className="block">See who represents you and reach out directly.</span>
-          </h3>
+          <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-[var(--ink-2)] text-pretty">
+            See who represents you in Congress and reach out directly.
+          </p>
         </header>
 
-        <div className="rounded-3xl bg-white/90 p-6 md:p-10 shadow-xl ring-1 ring-slate-200/80 backdrop-blur-sm">
+        <div className="mt-10">
           <RepresentativeLookup />
         </div>
 
-        <footer className="mt-10 text-center">
-          <p className="text-sm text-slate-500">
-            Powered by 5 Calls API. Your address is not stored and is only used for lookup.
+        <footer className="mt-16 border-t border-[var(--rule)] pt-6 space-y-2">
+          <p className="text-sm text-[var(--ink-3)]">
+            Powered by the 5 Calls API. Your address is not stored and is only used for lookup.
           </p>
-          <p className="mt-2 text-xs text-slate-400">Federal representatives only (House & Senate)</p>
+          <p className="text-xs text-[var(--ink-3)]">Federal representatives only (House &amp; Senate).</p>
         </footer>
-      </div>
+      </section>
     </main>
   );
 }

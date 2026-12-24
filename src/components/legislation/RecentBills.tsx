@@ -34,38 +34,42 @@ export function RecentBills({ limit = 10, days = 7 }: RecentBillsProps) {
   };
 
   const getBillStatus = (bill: Bill): { label: string; classes: string } => {
+    const neutral = "border-[var(--rule)] text-[var(--ink-2)]";
+    const positive = "border-[var(--positive)] text-[var(--positive)]";
+    const accent = "border-[var(--accent)] text-[var(--accent)]";
+
     if (!bill.latestAction) {
-      return { label: "Unknown", classes: "bg-slate-100 text-slate-800 border-slate-200" };
+      return { label: "Unknown", classes: neutral };
     }
 
     const actionText = bill.latestAction.text.toLowerCase();
 
     if (actionText.includes("became public law") || actionText.includes("signed by president")) {
-      return { label: "Passed", classes: "bg-emerald-200 text-emerald-900 border-emerald-300" };
+      return { label: "Passed", classes: positive };
     }
 
     if (actionText.includes("passed") || actionText.includes("agreed to")) {
-      return { label: "Moved", classes: "bg-emerald-100 text-emerald-800 border-emerald-200" };
+      return { label: "Moved", classes: positive };
     }
 
     if (actionText.includes("placed on") || actionText.includes("calendar")) {
-      return { label: "Scheduled", classes: "bg-lime-100 text-lime-800 border-lime-200" };
+      return { label: "Scheduled", classes: accent };
     }
 
     if (actionText.includes("referred to")) {
-      return { label: "In Committee", classes: "bg-slate-100 text-slate-800 border-slate-200" };
+      return { label: "In Committee", classes: neutral };
     }
 
-    return { label: "Update", classes: "bg-slate-100 text-slate-800 border-slate-200" };
+    return { label: "Update", classes: neutral };
   };
 
   if (loading) {
     return (
-      <div className="space-y-3">
+      <div className="space-y-0 border-t border-[var(--rule)]">
         {[...Array(3)].map((_, i) => (
-          <div key={i} className="animate-pulse rounded-lg border border-slate-200 bg-white p-4">
-            <div className="h-4 w-3/4 rounded bg-slate-200"></div>
-            <div className="mt-2 h-3 w-1/2 rounded bg-slate-100"></div>
+          <div key={i} className="animate-pulse border-b border-[var(--rule)] py-5">
+            <div className="h-4 w-3/4 rounded bg-[var(--rule-soft)]"></div>
+            <div className="mt-2 h-3 w-1/2 rounded bg-[var(--rule-soft)]"></div>
           </div>
         ))}
       </div>
@@ -74,7 +78,7 @@ export function RecentBills({ limit = 10, days = 7 }: RecentBillsProps) {
 
   if (error) {
     return (
-      <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
+      <div className="border-l-2 border-[var(--accent)] bg-[var(--paper-2)] p-4 text-sm text-[var(--ink-2)]">
         Unable to load recent bills. {error}
       </div>
     );
@@ -82,46 +86,46 @@ export function RecentBills({ limit = 10, days = 7 }: RecentBillsProps) {
 
   if (!data || data.bills.length === 0) {
     return (
-      <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600">
+      <div className="border border-[var(--rule)] bg-[var(--paper-2)] p-4 text-sm text-[var(--ink-2)]">
         No recent legislative activity found.
       </div>
     );
   }
 
   return (
-    <div className="space-y-3">
+    <div className="border-t border-[var(--rule)]">
       {data.bills.map((bill) => {
         const status = getBillStatus(bill);
 
         return (
           <div
             key={`${bill.congress}-${bill.type}-${bill.number}`}
-            className="group rounded-lg border border-slate-200 bg-white p-4 transition-shadow hover:shadow-md"
+            className="group border-b border-[var(--rule)] py-5 transition-colors hover:bg-[var(--rule-soft)]/50"
           >
             <div className="flex items-center justify-between gap-4">
               <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-2">
-                  <span className="text-xs font-semibold text-slate-500">
+                <div className="flex items-center gap-3">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--ink-3)]">
                     {bill.type} {bill.number}
                   </span>
                   <span
-                    className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${status.classes}`}
+                    className={`border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] ${status.classes}`}
                   >
                     {status.label}
                   </span>
                 </div>
-                <h3 className="mt-1 text-sm font-semibold leading-snug text-slate-900">{bill.title}</h3>
+                <h3 className="mt-2 text-[15px] font-semibold leading-snug text-[var(--ink)]">{bill.title}</h3>
                 {bill.latestAction && (
-                  <p className="mt-2 text-xs text-slate-600">
-                    <span className="font-medium">Latest: </span>
+                  <p className="mt-2 text-xs text-[var(--ink-2)]">
+                    <span className="font-medium text-[var(--ink)]">Latest: </span>
                     {bill.latestAction.text}
                   </p>
                 )}
-                <p className="mt-1 text-xs text-slate-400">Updated {formatDate(bill.updateDate)}</p>
+                <p className="mt-1 text-xs text-[var(--ink-3)]">Updated {formatDate(bill.updateDate)}</p>
               </div>
               <button
                 onClick={() => handleExplainClick(bill)}
-                className="flex-shrink-0 rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-slate-800"
+                className="flex-shrink-0 border border-[var(--ink)] bg-[var(--ink)] px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--paper-2)] transition hover:bg-[var(--accent)] hover:border-[var(--accent)]"
               >
                 Explain
               </button>
@@ -131,7 +135,7 @@ export function RecentBills({ limit = 10, days = 7 }: RecentBillsProps) {
       })}
 
       {data.count > data.bills.length && (
-        <p className="pt-2 text-center text-xs text-slate-500">
+        <p className="pt-4 text-center text-xs text-[var(--ink-3)]">
           Showing {data.bills.length} of {data.count} bills
         </p>
       )}

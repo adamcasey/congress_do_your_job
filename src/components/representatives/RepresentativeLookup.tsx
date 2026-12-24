@@ -82,9 +82,9 @@ export function RepresentativeLookup() {
   return (
     <div className="grid gap-10 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)]">
       <div className="space-y-6 lg:pr-2">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-lg font-semibold text-slate-900">Enter Your Address</h3>
-        </div>
+        <h3 className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--ink-3)]">
+          Enter your address
+        </h3>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="relative" ref={autocompleteRef}>
             <label htmlFor="address" className="sr-only">
@@ -99,17 +99,17 @@ export function RepresentativeLookup() {
               required
               disabled={loading}
               autoComplete="off"
-              className="w-full h-12 rounded-lg border border-slate-300 bg-white px-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-200 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full h-12 border border-[var(--rule)] bg-[var(--paper-2)] px-4 text-sm text-[var(--ink)] placeholder:text-[var(--ink-3)] focus:border-[var(--accent)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)] disabled:opacity-50 disabled:cursor-not-allowed"
             />
 
             {showAutocomplete && predictions.length > 0 && (
-              <div className="absolute z-10 w-full mt-1 bg-white border border-slate-200 rounded-lg shadow-lg max-h-60 overflow-y-auto">
+              <div className="absolute z-10 w-full mt-1 bg-[var(--paper-2)] border border-[var(--rule)] shadow-lg max-h-60 overflow-y-auto">
                 {predictions.map((prediction) => (
                   <button
                     key={prediction.placeId}
                     type="button"
                     onClick={() => handleSelectPrediction(prediction.description)}
-                    className="w-full text-left px-4 py-3 hover:bg-slate-50 transition text-sm text-slate-700 border-b border-slate-100 last:border-b-0"
+                    className="w-full text-left px-4 py-3 hover:bg-[var(--rule-soft)] transition text-sm text-[var(--ink-2)] border-b border-[var(--rule-soft)] last:border-b-0"
                   >
                     {prediction.description}
                   </button>
@@ -117,26 +117,28 @@ export function RepresentativeLookup() {
               </div>
             )}
 
-            <p className="mt-2 text-xs text-slate-500">We&apos;ll find your federal representatives (House & Senate)</p>
+            <p className="mt-2 text-xs text-[var(--ink-3)]">
+              We&apos;ll find your federal representatives (House &amp; Senate).
+            </p>
           </div>
 
           <button
             type="submit"
             disabled={loading || !address.trim()}
-            className="inline-flex h-12 w-full items-center justify-center rounded-lg bg-slate-900 px-6 text-base font-semibold text-white shadow-lg shadow-slate-900/30 transition hover:-translate-y-[1px] hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0"
+            className="inline-flex h-12 w-full items-center justify-center bg-[var(--ink)] border border-[var(--ink)] px-6 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--paper-2)] transition hover:bg-[var(--accent)] hover:border-[var(--accent)] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-[var(--ink)]"
           >
-            {loading ? "Looking up..." : "Find My Representatives"}
+            {loading ? "Looking up…" : "Find my representatives"}
           </button>
         </form>
       </div>
 
       <div className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-lg font-semibold text-slate-900">
-            {showPlaceholder ? "Your Representatives" : hasSearched ? "Your Representatives" : "Example Results"}
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--rule)] pb-3">
+          <h3 className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--ink-3)]">
+            {showPlaceholder ? "Your representatives" : hasSearched ? "Your representatives" : "Example results"}
           </h3>
           {!showPlaceholder && representativeCards.length > 0 && (
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
+            <span className="text-xs text-[var(--ink-3)]">
               {representativeCards.length} results
             </span>
           )}
@@ -145,7 +147,7 @@ export function RepresentativeLookup() {
         {loading && (
           <div className="grid gap-4 md:grid-cols-2">
             {Array.from({ length: 3 }).map((_, index) => (
-              <div key={`skeleton-${index}`} className="h-28 rounded-2xl border border-slate-200/80 bg-slate-50/70" />
+              <div key={`skeleton-${index}`} className="h-28 border border-[var(--rule)] bg-[var(--paper-2)]" />
             ))}
           </div>
         )}

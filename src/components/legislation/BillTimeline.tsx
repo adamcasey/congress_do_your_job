@@ -5,10 +5,10 @@ import { formatDate } from "@/utils/dates";
 import type { BillTimelineProps, Stage } from "./types";
 
 const STAGES: Stage[] = [
-  { label: "Introduced", key: "introduced", activeColor: "bg-emerald-500", ringColor: "bg-emerald-400", barColor: "bg-emerald-400" },
-  { label: "Committee", key: "committee", activeColor: "bg-amber-500", ringColor: "bg-amber-400", barColor: "bg-amber-400" },
-  { label: "Floor Vote", key: "floor", activeColor: "bg-lime-500", ringColor: "bg-lime-400", barColor: "bg-lime-400" },
-  { label: "Signed", key: "signed", activeColor: "bg-emerald-500", ringColor: "bg-emerald-400", barColor: "bg-emerald-400" },
+  { label: "Introduced", key: "introduced", activeColor: "bg-[var(--ink)]", ringColor: "bg-[var(--ink)]", barColor: "bg-[var(--ink)]" },
+  { label: "Committee", key: "committee", activeColor: "bg-[var(--accent)]", ringColor: "bg-[var(--accent)]", barColor: "bg-[var(--accent)]" },
+  { label: "Floor Vote", key: "floor", activeColor: "bg-[var(--accent)]", ringColor: "bg-[var(--accent)]", barColor: "bg-[var(--accent)]" },
+  { label: "Signed", key: "signed", activeColor: "bg-[var(--positive)]", ringColor: "bg-[var(--positive)]", barColor: "bg-[var(--positive)]" },
 ];
 
 function getCurrentStage(bill: Bill): number {
@@ -52,8 +52,8 @@ export function BillTimeline({ bill }: BillTimelineProps) {
   const currentStage = getCurrentStage(bill);
 
   return (
-    <div className="w-full border-t border-slate-200 bg-gradient-to-r from-amber-50/30 via-white to-emerald-50/30 p-4">
-      <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-slate-600">Legislative Progress</p>
+    <div className="w-full border-t border-[var(--rule)] bg-[var(--paper)] p-4">
+      <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--ink-3)]">Legislative Progress</p>
 
       <div className="flex items-center">
         {STAGES.map((stage, index) => {
@@ -76,7 +76,7 @@ export function BillTimeline({ bill }: BillTimelineProps) {
                   )}
                   <div
                     className={`relative h-3.5 w-3.5 rounded-full transition-colors duration-300 ${
-                      isCompleted || isActive ? stage.activeColor : "bg-slate-200"
+                      isCompleted || isActive ? stage.activeColor : "bg-[var(--rule)]"
                     }`}
                   />
                 </div>
@@ -84,26 +84,24 @@ export function BillTimeline({ bill }: BillTimelineProps) {
                 {/* Label */}
                 <p
                   className={`mt-1.5 whitespace-nowrap text-xs font-medium transition-colors ${
-                    isPending ? "text-slate-400" : "text-slate-800"
+                    isPending ? "text-[var(--ink-3)]" : "text-[var(--ink)]"
                   }`}
                 >
                   {stage.label}
                 </p>
 
-                {/* Hover tooltip */}
                 <div
                   role="tooltip"
-                  className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 -translate-x-1/2 rounded-md bg-slate-800 px-2.5 py-1.5 text-xs text-white opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100 whitespace-nowrap"
+                  className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 -translate-x-1/2 bg-[var(--ink)] px-2.5 py-1.5 text-xs text-[var(--paper-2)] opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100 whitespace-nowrap"
                 >
                   {tooltip}
-                  {/* Arrow */}
-                  <div className="absolute left-1/2 top-full -translate-x-1/2 border-4 border-transparent border-t-slate-800" />
+                  <div className="absolute left-1/2 top-full -translate-x-1/2 border-4 border-transparent border-t-[var(--ink)]" />
                 </div>
               </div>
 
               {/* Connector bar (skip after last stage) */}
               {index < STAGES.length - 1 && (
-                <div className="mx-1.5 h-0.5 flex-1 bg-slate-200 overflow-hidden rounded-full">
+                <div className="mx-1.5 h-0.5 flex-1 bg-[var(--rule)] overflow-hidden rounded-full">
                   <div
                     className={`h-full rounded-full transition-all duration-500 ${
                       index < currentStage ? stage.barColor : "w-0"
@@ -119,9 +117,9 @@ export function BillTimeline({ bill }: BillTimelineProps) {
 
       {/* Latest action summary */}
       {bill.latestAction && (
-        <p className="mt-4 text-xs text-slate-600">
-          <span className="font-medium">Latest:</span> {bill.latestAction.text}{" "}
-          <span className="text-slate-400">({formatDate(bill.latestAction.actionDate)})</span>
+        <p className="mt-4 text-xs text-[var(--ink-2)]">
+          <span className="font-medium text-[var(--ink)]">Latest:</span> {bill.latestAction.text}{" "}
+          <span className="text-[var(--ink-3)]">({formatDate(bill.latestAction.actionDate)})</span>
         </p>
       )}
     </div>

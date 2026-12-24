@@ -27,7 +27,8 @@ const categories = [
     weight: 50,
     description:
       "Measures the share of a member's legislative activity that crosses party lines. Two things count: bills they sponsored that attracted at least one co-sponsor from the other party, and bills from the other party that they chose to co-sign. A member where 40% or more of their legislative activity is bipartisan earns a perfect 100.",
-    formula: "min(100, (crossPartyCosponsorships + bipartisanBillsSponsored) / (totalCosponsorships + totalBillsSponsored) × 250)",
+    formula:
+      "min(100, (crossPartyCosponsorships + bipartisanBillsSponsored) / (totalCosponsorships + totalBillsSponsored) × 250)",
     dataSource: "Congress.gov sponsored and co-sponsored legislation with party affiliation",
     notes: [
       "crossPartyCosponsorships: bills from the other party that this member co-signed.",
@@ -56,79 +57,85 @@ const gradeTable = [
 
 export default function MethodologyPage() {
   return (
-    <main className="min-h-screen bg-white">
-      {/* Header */}
-      <div className="border-b border-slate-200">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
-          <Link href="/" className="text-sm text-slate-500 hover:text-slate-800 transition-colors mb-6 inline-block">
-            ← Back to home
+    <main className="min-h-screen bg-[var(--paper)]">
+      <div className="border-b border-[var(--rule)]">
+        <div className="mx-auto max-w-3xl px-5 py-12">
+          <Link
+            href="/scorecard"
+            className="text-sm text-[var(--ink-3)] hover:text-[var(--ink)] transition-colors mb-6 inline-block"
+          >
+            ← Back to scorecards
           </Link>
-          <h1 className="text-3xl font-bold text-slate-900">Scorecard Methodology</h1>
-          <p className="mt-3 text-slate-600 text-lg leading-relaxed">
+          <h1 className="ts-display text-[clamp(1.75rem,5vw,3.5rem)] text-[var(--ink)]">
+            Methodology.
+          </h1>
+          <p className="mt-4 text-[var(--ink-2)] text-lg leading-relaxed text-pretty">
             Scores are calculated from two verifiable metrics: showing up to vote, and working across the aisle.
             Nothing else.
           </p>
-          <div className="mt-4 inline-flex items-center gap-2 text-xs text-slate-500 bg-slate-50 border border-slate-200 rounded-full px-3 py-1.5">
+          <div className="mt-5 inline-flex items-center gap-2 text-xs text-[var(--ink-3)] border border-[var(--rule)] rounded-full px-3 py-1.5">
             <span>Methodology version {METHODOLOGY_VERSION}</span>
-            <span>·</span>
-            <a href="https://github.com" className="text-slate-700 underline underline-offset-2 hover:text-slate-900">
+            <span aria-hidden>·</span>
+            <a
+              href="https://github.com"
+              className="text-[var(--ink-2)] underline underline-offset-2 hover:text-[var(--ink)]"
+            >
               Version history on GitHub
             </a>
           </div>
         </div>
       </div>
 
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12 space-y-16">
-        {/* Principles */}
+      <div className="mx-auto max-w-3xl px-5 py-14 space-y-16">
         <section>
-          <h2 className="text-xl font-semibold text-slate-900 mb-4">Core Principles</h2>
-          <ul className="space-y-3 text-slate-600">
+          <h2 className="ts-display text-2xl text-[var(--ink)] mb-5">Core Principles</h2>
+          <ul className="space-y-4 text-[var(--ink-2)]">
             <li className="flex gap-3">
-              <span className="text-slate-300 mt-0.5">—</span>
+              <span className="text-[var(--ink-3)] mt-0.5" aria-hidden>—</span>
               <span>
-                <strong className="text-slate-800">Verifiable only.</strong> Every data point traces to an official
-                government record. We score what legislators DO, not what they say.
+                <strong className="text-[var(--ink)]">Verifiable only.</strong> Every data point traces to an
+                official government record. We score what legislators DO, not what they say.
               </span>
             </li>
             <li className="flex gap-3">
-              <span className="text-slate-300 mt-0.5">—</span>
+              <span className="text-[var(--ink-3)] mt-0.5" aria-hidden>—</span>
               <span>
-                <strong className="text-slate-800">Non-partisan.</strong> Party affiliation is never a scoring factor.
-                We measure bipartisanship as a positive behavior, not partisanship as a negative one.
+                <strong className="text-[var(--ink)]">Non-partisan.</strong> Party affiliation is never a scoring
+                factor. We measure bipartisanship as a positive behavior, not partisanship as a negative one.
               </span>
             </li>
             <li className="flex gap-3">
-              <span className="text-slate-300 mt-0.5">—</span>
+              <span className="text-[var(--ink-3)] mt-0.5" aria-hidden>—</span>
               <span>
-                <strong className="text-slate-800">Simple and honest.</strong> Two scores. No neutral baselines. A member
-                who shows up and works across the aisle earns a high score. A member who doesn&apos;t earns a low one.
+                <strong className="text-[var(--ink)]">Simple and honest.</strong> Two scores. No neutral baselines.
+                A member who shows up and works across the aisle earns a high score. A member who doesn&apos;t
+                earns a low one.
               </span>
             </li>
           </ul>
         </section>
 
-        {/* Category weights summary */}
         <section>
-          <h2 className="text-xl font-semibold text-slate-900 mb-4">Category Weights</h2>
-          <p className="text-slate-600 mb-5">
+          <h2 className="ts-display text-2xl text-[var(--ink)] mb-4">Category Weights</h2>
+          <p className="text-[var(--ink-2)] mb-5">
             The overall score is an equal-weight average of two categories. For Senate members, Vote Participation
             data is unavailable; Bipartisan Engagement carries 100% of the score.
           </p>
-          <div className="rounded-2xl border border-slate-200 overflow-hidden">
+          <div className="border border-[var(--rule)] overflow-hidden rounded-lg">
             <table className="w-full text-sm">
-              <thead className="bg-slate-50 border-b border-slate-200">
+              <thead className="bg-[var(--rule-soft)] border-b border-[var(--rule)]">
                 <tr>
-                  <th className="text-left px-5 py-3 font-medium text-slate-600">Category</th>
-                  <th className="text-right px-5 py-3 font-medium text-slate-600">Weight (House)</th>
-                  <th className="text-right px-5 py-3 font-medium text-slate-600">Weight (Senate)</th>
+                  <th className="text-left px-5 py-3 font-medium text-[var(--ink-2)]">Category</th>
+                  <th className="text-right px-5 py-3 font-medium text-[var(--ink-2)]">Weight (House)</th>
+                  <th className="text-right px-5 py-3 font-medium text-[var(--ink-2)]">Weight (Senate)</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[var(--rule-soft)]">
                 {categories.map((cat) => (
-                  <tr key={cat.name} className="bg-white">
-                    <td className="px-5 py-3 text-slate-800">{cat.name}</td>
-                    <td className="px-5 py-3 text-right font-semibold text-slate-900">{cat.weight}%</td>
-                    <td className="px-5 py-3 text-right font-semibold text-slate-500">
+                  <tr key={cat.name} className="bg-[var(--paper-2)]">
+                    <td className="px-5 py-3 text-[var(--ink)]">{cat.name}</td>
+                    <td className="px-5 py-3 text-right font-semibold text-[var(--ink)]">{cat.weight}%</td>
+                    <td className="px-5 py-3 text-right font-semibold text-[var(--ink-3)]">
                       {cat.name === "Vote Participation" ? "N/A" : "100%"}
                     </td>
                   </tr>
@@ -138,41 +145,46 @@ export default function MethodologyPage() {
           </div>
         </section>
 
-        {/* Category details */}
         <section className="space-y-10">
-          <h2 className="text-xl font-semibold text-slate-900">Category Details</h2>
+          <h2 className="ts-display text-2xl text-[var(--ink)]">Category Details</h2>
           {categories.map((cat) => (
-            <div key={cat.name} className="rounded-2xl border border-slate-200 p-6 space-y-4">
+            <div key={cat.name} className="border border-[var(--rule)] rounded-lg p-6 space-y-4 bg-[var(--paper-2)]">
               <div className="flex items-start justify-between gap-4">
-                <h3 className="text-lg font-semibold text-slate-900">{cat.name}</h3>
-                <span className="flex-shrink-0 text-sm font-medium text-slate-500 bg-slate-100 rounded-full px-3 py-0.5">
+                <h3 className="text-lg font-semibold text-[var(--ink)]">{cat.name}</h3>
+                <span className="flex-shrink-0 text-xs font-medium text-[var(--ink-2)] border border-[var(--rule)] rounded-full px-3 py-0.5">
                   {cat.weight}% of total
                 </span>
               </div>
 
-              <p className="text-slate-600 leading-relaxed">{cat.description}</p>
+              <p className="text-[var(--ink-2)] leading-relaxed">{cat.description}</p>
 
-              <div className="space-y-2">
-                <div className="bg-slate-50 rounded-xl border border-slate-100 px-5 py-4">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Formula</p>
+              <div className="space-y-3">
+                <div className="bg-[var(--rule-soft)] border border-[var(--rule)] px-5 py-4 rounded-md">
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--ink-3)] mb-2">
+                    Formula
+                  </p>
                   <p
-                    className="text-[15px] text-slate-800 leading-relaxed italic tracking-wide"
+                    className="text-[15px] text-[var(--ink)] leading-relaxed italic"
                     style={{ fontFamily: "'Georgia', 'Times New Roman', serif" }}
                   >
                     {cat.formula}
                   </p>
                 </div>
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                  <div className="bg-slate-50 rounded-xl p-4">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Data Source</p>
-                    <p className="text-sm text-slate-700">{cat.dataSource}</p>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div className="bg-[var(--rule-soft)] p-4 rounded-md">
+                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--ink-3)] mb-1">
+                      Data Source
+                    </p>
+                    <p className="text-sm text-[var(--ink-2)]">{cat.dataSource}</p>
                   </div>
-                  <div className="bg-slate-50 rounded-xl p-4">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Notes</p>
+                  <div className="bg-[var(--rule-soft)] p-4 rounded-md">
+                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--ink-3)] mb-1">
+                      Notes
+                    </p>
                     <ul className="space-y-1">
                       {cat.notes.map((note, i) => (
-                        <li key={i} className="flex gap-2 text-sm text-slate-700">
-                          <span className="text-slate-400 flex-shrink-0 mt-px">·</span>
+                        <li key={i} className="flex gap-2 text-sm text-[var(--ink-2)]">
+                          <span className="text-[var(--ink-3)] flex-shrink-0 mt-px" aria-hidden>·</span>
                           <span>{note}</span>
                         </li>
                       ))}
@@ -184,25 +196,24 @@ export default function MethodologyPage() {
           ))}
         </section>
 
-        {/* Grade scale */}
         <section>
-          <h2 className="text-xl font-semibold text-slate-900 mb-4">Grade Scale</h2>
-          <p className="text-slate-600 mb-5">
+          <h2 className="ts-display text-2xl text-[var(--ink)] mb-4">Grade Scale</h2>
+          <p className="text-[var(--ink-2)] mb-5">
             Numerical scores (0–100) are converted to letter grades using a standard academic scale.
           </p>
-          <div className="rounded-2xl border border-slate-200 overflow-hidden">
+          <div className="border border-[var(--rule)] overflow-hidden rounded-lg">
             <table className="w-full text-sm">
-              <thead className="bg-slate-50 border-b border-slate-200">
+              <thead className="bg-[var(--rule-soft)] border-b border-[var(--rule)]">
                 <tr>
-                  <th className="text-left px-5 py-3 font-medium text-slate-600">Score Range</th>
-                  <th className="text-left px-5 py-3 font-medium text-slate-600">Grade</th>
+                  <th className="text-left px-5 py-3 font-medium text-[var(--ink-2)]">Score Range</th>
+                  <th className="text-left px-5 py-3 font-medium text-[var(--ink-2)]">Grade</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[var(--rule-soft)]">
                 {gradeTable.map(({ range, grade }) => (
-                  <tr key={grade} className="bg-white">
-                    <td className="px-5 py-2.5 text-slate-600">{range}</td>
-                    <td className="px-5 py-2.5 font-semibold text-slate-900">{grade}</td>
+                  <tr key={grade} className="bg-[var(--paper-2)]">
+                    <td className="px-5 py-2.5 text-[var(--ink-2)]">{range}</td>
+                    <td className="px-5 py-2.5 font-semibold text-[var(--ink)]">{grade}</td>
                   </tr>
                 ))}
               </tbody>
@@ -210,39 +221,46 @@ export default function MethodologyPage() {
           </div>
         </section>
 
-        {/* Data limitations */}
         <section>
-          <h2 className="text-xl font-semibold text-slate-900 mb-4">Data Limitations</h2>
-          <div className="rounded-2xl border border-amber-200 bg-amber-50 p-6 text-sm text-amber-900 space-y-3">
+          <h2 className="ts-display text-2xl text-[var(--ink)] mb-4">Data Limitations</h2>
+          <div className="border-l-2 border-[var(--accent)] pl-5 py-1 text-sm text-[var(--ink-2)] space-y-3">
             <p>
-              <strong>Vote participation is a sample.</strong> Participation is calculated from the 50 most recent
-              roll-call votes. This is an accurate proxy for recent performance but does not cover the entire session.
+              <strong className="text-[var(--ink)]">Vote participation is a sample.</strong> Participation is
+              calculated from the 50 most recent roll-call votes. This is an accurate proxy for recent performance
+              but does not cover the entire session.
             </p>
             <p>
-              <strong>Senate participation is unavailable.</strong> Congress.gov does not yet expose Senate roll-call
-              vote data through the same API. Senate members are scored only on Bipartisan Engagement until this
-              data source is integrated.
+              <strong className="text-[var(--ink)]">Senate participation is unavailable.</strong> Congress.gov does
+              not yet expose Senate roll-call vote data through the same API. Senate members are scored only on
+              Bipartisan Engagement until this data source is integrated.
             </p>
             <p>
-              <strong>Not a complete picture.</strong> Constituent casework, private negotiations, and informal
-              cross-aisle collaboration are difficult to quantify from public records alone.
+              <strong className="text-[var(--ink)]">Not a complete picture.</strong> Constituent casework, private
+              negotiations, and informal cross-aisle collaboration are difficult to quantify from public records
+              alone.
             </p>
             <p>
-              <strong>Corrections welcome.</strong> If you believe a score contains an error, use the community
-              correction form. All corrections are reviewed with supporting evidence before any change is made.
+              <strong className="text-[var(--ink)]">Corrections welcome.</strong> If you believe a score contains
+              an error, use the community correction form. All corrections are reviewed with supporting evidence
+              before any change is made.
             </p>
           </div>
         </section>
 
-        {/* Footer CTA */}
-        <section className="border-t border-slate-200 pt-8">
-          <p className="text-slate-500 text-sm">
+        <section className="border-t border-[var(--rule)] pt-8">
+          <p className="text-[var(--ink-3)] text-sm">
             Have questions about this methodology?{" "}
-            <Link href="/about" className="text-slate-800 underline underline-offset-2 hover:text-slate-900">
+            <Link
+              href="/about"
+              className="text-[var(--ink-2)] underline underline-offset-2 hover:text-[var(--ink)]"
+            >
               Learn more about our approach
             </Link>{" "}
             or review the{" "}
-            <a href="https://github.com" className="text-slate-800 underline underline-offset-2 hover:text-slate-900">
+            <a
+              href="https://github.com"
+              className="text-[var(--ink-2)] underline underline-offset-2 hover:text-[var(--ink)]"
+            >
               source code and test suite
             </a>{" "}
             for the scoring engine.

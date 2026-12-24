@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PetitionCard } from "@/components/petitions/PetitionCard";
+import { BackButton } from "@/components/ui";
 import type { PetitionSummary } from "@/types/petition";
 import type { ApiResponse } from "@/lib/api-response";
 
@@ -12,7 +13,7 @@ async function getPetitions(): Promise<PetitionSummary[]> {
   try {
     const baseUrl = process.env.NEXT_PUBLIC_BASE_URL ?? "http://localhost:3000";
     const res = await fetch(`${baseUrl}/api/v1/petitions`, {
-      next: { revalidate: 300 }, // 5 minutes
+      next: { revalidate: 300 },
     });
     const result = (await res.json()) as ApiResponse<{ petitions: PetitionSummary[] }>;
     if (!result.success) return [];
@@ -26,25 +27,33 @@ export default async function PetitionsPage() {
   const petitions = await getPetitions();
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-12 sm:py-16">
-      <div className="mb-10">
-        <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Petitions</h1>
-        <p className="mt-3 text-lg text-slate-500">
-          Pre-written, neutral letters to your representatives. No drama — just requests to do the job.
-        </p>
-      </div>
+    <main className="min-h-screen bg-[var(--paper)]">
+      <section className="mx-auto max-w-5xl px-5 py-12 md:py-16">
+        <BackButton href="/">Back to home</BackButton>
 
-      {petitions.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-200 py-20 text-center">
-          <p className="text-slate-500">No active petitions right now. Check back soon.</p>
+        <header className="mt-8 border-b border-[var(--rule)] pb-10">
+          <h1 className="ts-display text-[clamp(2rem,6vw,4.25rem)] text-[var(--ink)] break-words">
+            Petitions.
+          </h1>
+          <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-[var(--ink-2)] text-pretty">
+            Pre-written, neutral letters to your representatives. No drama — just requests to do the job.
+          </p>
+        </header>
+
+        <div className="mt-10">
+          {petitions.length === 0 ? (
+            <div className="border border-dashed border-[var(--rule)] py-20 text-center rounded-lg">
+              <p className="text-[var(--ink-3)]">No active petitions right now. Check back soon.</p>
+            </div>
+          ) : (
+            <div className="grid gap-5 sm:grid-cols-2">
+              {petitions.map((petition) => (
+                <PetitionCard key={petition.id} petition={petition} />
+              ))}
+            </div>
+          )}
         </div>
-      ) : (
-        <div className="grid gap-5 sm:grid-cols-2">
-          {petitions.map((petition) => (
-            <PetitionCard key={petition.id} petition={petition} />
-          ))}
-        </div>
-      )}
+      </section>
     </main>
   );
 }

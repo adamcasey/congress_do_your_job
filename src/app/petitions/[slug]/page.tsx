@@ -43,56 +43,69 @@ export default async function PetitionDetailPage({ params }: Props) {
   const { petition, hasSigned } = data;
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-12 sm:py-16">
-      <Link href="/petitions" className="mb-8 inline-flex items-center gap-1 text-sm text-slate-500 hover:text-slate-800 transition">
-        ← All petitions
-      </Link>
+    <main className="min-h-screen bg-[var(--paper)]">
+      <section className="mx-auto max-w-3xl px-5 py-12 md:py-16">
+        <Link
+          href="/petitions"
+          className="inline-flex items-center gap-2 text-sm text-[var(--ink-3)] hover:text-[var(--ink)] transition"
+        >
+          ← All petitions
+        </Link>
 
-      <div className="mt-4 mb-10">
-        <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600 capitalize">
-          {petition.category}
-        </span>
-        <h1 className="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">{petition.title}</h1>
-        <p className="mt-3 text-base text-slate-600 leading-relaxed">{petition.description}</p>
+        <header className="mt-8 border-b border-[var(--rule)] pb-8">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--ink-3)]">
+            {petition.category}
+          </p>
+          <h1 className="ts-display mt-3 text-[clamp(1.75rem,4.5vw,3rem)] text-[var(--ink)] break-words">
+            {petition.title}
+          </h1>
+          <p className="mt-4 text-[17px] text-[var(--ink-2)] leading-relaxed text-pretty">
+            {petition.description}
+          </p>
 
-        {/* Progress */}
-        <div className="mt-6">
-          {petition.goal ? (
-            <>
-              <div className="flex items-center justify-between text-sm text-slate-500 mb-2">
-                <span className="font-semibold text-slate-800">{petition.signatureCount.toLocaleString()} signatures</span>
-                <span>Goal: {petition.goal.toLocaleString()}</span>
-              </div>
-              <div className="h-2.5 w-full rounded-full bg-slate-100 overflow-hidden">
-                <div
-                  className="h-full rounded-full bg-amber-400 transition-all"
-                  style={{ width: `${petition.progressPercentage}%` }}
-                />
-              </div>
-            </>
-          ) : (
-            <p className="text-sm text-slate-500">
-              <span className="font-semibold text-slate-800">{petition.signatureCount.toLocaleString()}</span> signatures
-            </p>
-          )}
-        </div>
-      </div>
+          <div className="mt-6">
+            {petition.goal ? (
+              <>
+                <div className="flex items-center justify-between text-sm text-[var(--ink-3)] mb-2">
+                  <span className="font-semibold text-[var(--ink)]">
+                    {petition.signatureCount.toLocaleString()} signatures
+                  </span>
+                  <span>Goal: {petition.goal.toLocaleString()}</span>
+                </div>
+                <div className="h-1.5 w-full bg-[var(--rule-soft)] overflow-hidden rounded-full">
+                  <div
+                    className="h-full bg-[var(--accent)] transition-all"
+                    style={{ width: `${petition.progressPercentage}%` }}
+                  />
+                </div>
+              </>
+            ) : (
+              <p className="text-sm text-[var(--ink-2)]">
+                <span className="font-semibold text-[var(--ink)]">
+                  {petition.signatureCount.toLocaleString()}
+                </span>{" "}
+                signatures
+              </p>
+            )}
+          </div>
+        </header>
 
-      {/* Letter preview */}
-      <section className="mb-10">
-        <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-slate-400">Letter template</h2>
-        <div className="rounded-xl border border-slate-200 bg-slate-50 px-6 py-5 text-sm text-slate-700 whitespace-pre-wrap leading-relaxed font-mono">
-          {petition.letterTemplate}
-        </div>
-        <p className="mt-2 text-xs text-slate-400">
-          This template is sent on your behalf. You may add a brief personal note below.
-        </p>
-      </section>
+        <section className="mt-10">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--ink-3)] mb-3">
+            Letter template
+          </p>
+          <div className="border border-[var(--rule)] bg-[var(--paper-2)] px-6 py-5 text-sm text-[var(--ink-2)] whitespace-pre-wrap leading-relaxed font-mono rounded-md">
+            {petition.letterTemplate}
+          </div>
+          <p className="mt-2 text-xs text-[var(--ink-3)]">
+            This template is sent on your behalf. You may add a brief personal note below.
+          </p>
+        </section>
 
-      {/* Sign form */}
-      <section>
-        <h2 className="mb-4 text-lg font-semibold text-slate-900">Add your signature</h2>
-        <PetitionSignForm petition={petition} initialHasSigned={hasSigned} />
+        <section className="mt-10">
+          <h2 className="ts-display text-2xl text-[var(--ink)] mb-5">Add your signature</h2>
+          <PetitionSignForm petition={petition} initialHasSigned={hasSigned} />
+        </section>
       </section>
     </main>
   );

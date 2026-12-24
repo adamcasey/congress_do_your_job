@@ -5,7 +5,7 @@ export function BackButton({ href, children }: BackButtonProps) {
   return (
     <Link
       href={href}
-      className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 transition hover:text-slate-900"
+      className="inline-flex items-center gap-2 text-sm text-[var(--ink-3)] transition hover:text-[var(--ink)]"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"

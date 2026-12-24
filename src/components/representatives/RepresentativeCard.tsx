@@ -33,13 +33,13 @@ export function RepresentativeCard({ rep, isPlaceholder = false }: { rep: Repres
 
   return (
     <div
-      className={`flex h-[200px] items-center rounded-2xl border border-slate-200/80 p-4 shadow-sm ${
-        isPlaceholder ? "bg-slate-50/80" : "bg-white"
+      className={`flex h-[200px] items-center border border-[var(--rule)] p-5 ${
+        isPlaceholder ? "bg-[var(--rule-soft)]/40" : "bg-[var(--paper-2)]"
       }`}
     >
       <div className="flex w-full items-center gap-4">
         {showInitials ? (
-          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-slate-100 to-slate-200 text-sm font-semibold text-slate-700 ring-2 ring-slate-300/50">
+          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[var(--rule-soft)] text-sm font-semibold text-[var(--ink-2)]">
             {getInitials(rep.name)}
           </div>
         ) : (
@@ -54,20 +54,20 @@ export function RepresentativeCard({ rep, isPlaceholder = false }: { rep: Repres
           />
         )}
         <div className="flex-1">
-          <h4 className="font-semibold text-slate-900">{rep.name}</h4>
-          <p className="text-sm text-slate-600">{rep.area}</p>
-          {rep.phone && <p className="mt-2 text-sm text-slate-700">{rep.phone}</p>}
+          <h4 className="font-semibold text-[var(--ink)]">{rep.name}</h4>
+          <p className="text-sm text-[var(--ink-2)]">{rep.area}</p>
+          {rep.phone && <p className="mt-2 text-sm text-[var(--ink-2)]">{rep.phone}</p>}
           {rep.url ? (
             <a
               href={rep.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-1 inline-block text-sm text-amber-600 hover:text-amber-700"
+              className="mt-1 inline-block text-sm text-[var(--accent)] underline underline-offset-2 hover:text-[var(--ink)]"
             >
-              Visit Website -&gt;
+              Visit website →
             </a>
           ) : (
-            <p className="mt-1 text-xs text-slate-400">Example profile</p>
+            <p className="mt-1 text-xs text-[var(--ink-3)]">Example profile</p>
           )}
         </div>
       </div>

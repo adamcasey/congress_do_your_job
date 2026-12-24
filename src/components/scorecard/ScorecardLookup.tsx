@@ -115,23 +115,22 @@ export function ScorecardLookup() {
               isLoading={loadingSearch}
             />
 
-            {/* Suggestion dropdown */}
             {showSuggestions && suggestions.length > 0 && (
-              <div className="absolute z-20 w-full mt-1 bg-white border border-slate-200 rounded-lg shadow-lg max-h-64 overflow-y-auto">
+              <div className="absolute z-20 w-full mt-1 bg-[var(--paper-2)] border border-[var(--rule)] shadow-lg max-h-64 overflow-y-auto">
                 {suggestions.map((m) => (
                   <button
                     key={m.bioguideId}
                     type="button"
                     onClick={() => handleSelectMember(m)}
-                    className="w-full text-left px-4 py-3 hover:bg-slate-50 transition border-b border-slate-100 last:border-b-0 flex items-center gap-3"
+                    className="w-full text-left px-4 py-3 hover:bg-[var(--rule-soft)] transition border-b border-[var(--rule-soft)] last:border-b-0 flex items-center gap-3"
                   >
                     {m.imageUrl && (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={m.imageUrl} alt="" className="w-8 h-8 rounded-full object-cover flex-shrink-0 bg-slate-100" />
+                      <img src={m.imageUrl} alt="" className="w-8 h-8 rounded-full object-cover flex-shrink-0 bg-[var(--rule-soft)]" />
                     )}
                     <div>
-                      <p className="text-sm font-medium text-slate-900">{m.name}</p>
-                      <p className="text-xs text-slate-500">{memberLabel(m)}</p>
+                      <p className="text-sm font-medium text-[var(--ink)]">{m.name}</p>
+                      <p className="text-xs text-[var(--ink-3)]">{memberLabel(m)}</p>
                     </div>
                   </button>
                 ))}
@@ -139,16 +138,15 @@ export function ScorecardLookup() {
             )}
           </div>
 
-          {/* Period selector */}
           <div className="sm:w-44">
-            <label htmlFor="period-select" className="block text-sm font-medium text-slate-700 mb-1.5">
+            <label htmlFor="period-select" className="block text-sm font-medium text-[var(--ink-2)] mb-1.5">
               Period
             </label>
             <select
               id="period-select"
               value={period}
               onChange={(e) => setPeriod(e.target.value as Period)}
-              className="w-full h-12 rounded-lg border border-slate-300 bg-white px-4 text-sm text-slate-900 focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-200"
+              className="w-full h-12 border border-[var(--rule)] bg-[var(--paper-2)] px-4 text-sm text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)]"
             >
               {(Object.keys(PERIOD_LABELS) as Period[]).map((p) => (
                 <option key={p} value={p}>
@@ -158,42 +156,39 @@ export function ScorecardLookup() {
             </select>
           </div>
 
-          {/* Submit */}
           <button
             type="submit"
             disabled={!selectedMember || (scorecardEnabled && loadingScorecard)}
-            className="h-12 rounded-lg bg-slate-900 px-6 text-sm font-semibold text-white shadow-lg shadow-slate-900/20 transition hover:-translate-y-[1px] hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 flex-shrink-0"
+            className="h-12 bg-[var(--ink)] border border-[var(--ink)] px-6 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--paper-2)] transition hover:bg-[var(--accent)] hover:border-[var(--accent)] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-[var(--ink)] flex-shrink-0"
           >
-            {scorecardEnabled && loadingScorecard ? "Loading…" : "View Scorecard"}
+            {scorecardEnabled && loadingScorecard ? "Loading…" : "View scorecard"}
           </button>
         </div>
 
         {!selectedMember && query.length > 0 && suggestions.length === 0 && !loadingSearch && (
-          <p className="text-sm text-slate-500">No members found. Try a last name or partial name.</p>
+          <p className="text-sm text-[var(--ink-3)]">No members found. Try a last name or partial name.</p>
         )}
       </form>
 
-      {/* Loading skeleton */}
       {scorecardEnabled && loadingScorecard && (
-        <div className="w-full rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden animate-pulse">
-          <div className="px-6 pt-6 pb-4 border-b border-slate-100">
-            <div className="h-5 w-48 bg-slate-200 rounded" />
-            <div className="h-3 w-32 bg-slate-100 rounded mt-2" />
+        <div className="w-full border border-[var(--rule)] bg-[var(--paper-2)] overflow-hidden animate-pulse">
+          <div className="px-6 pt-6 pb-4 border-b border-[var(--rule-soft)]">
+            <div className="h-5 w-48 bg-[var(--rule-soft)]" />
+            <div className="h-3 w-32 bg-[var(--rule-soft)] mt-2" />
           </div>
-          <div className="py-10 flex justify-center bg-slate-50/50">
-            <div className="w-48 h-48 rounded-full bg-slate-200" />
+          <div className="py-10 flex justify-center">
+            <div className="w-48 h-48 rounded-full bg-[var(--rule-soft)]" />
           </div>
           <div className="px-6 pb-6 space-y-3">
             {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="h-12 bg-slate-100 rounded-lg" />
+              <div key={i} className="h-12 bg-[var(--rule-soft)]" />
             ))}
           </div>
         </div>
       )}
 
-      {/* Error state */}
       {errorMessage && scorecardEnabled && !loadingScorecard && (
-        <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{errorMessage}</div>
+        <div className="border-l-2 border-[var(--accent)] bg-[var(--paper-2)] px-4 py-3 text-sm text-[var(--ink-2)]">{errorMessage}</div>
       )}
 
       {/* Scorecard result */}
