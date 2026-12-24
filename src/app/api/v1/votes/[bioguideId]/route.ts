@@ -102,12 +102,12 @@ export async function GET(
 async function buildVotingRecord(bioguideId: string, limit: number): Promise<VotingRecordResponse> {
   const congress = getCurrentCongress();
 
-  // Determine member chamber before fetching votes
+  // Determine member chamber before fetching votes.
+  // /member detail returns terms as an array; /member list wraps it as {item: [...]}. Handle both.
   const member = await getMember(bioguideId);
-  const chamberRaw = (member.chamber as string) ?? "";
-  const isHouse =
-    chamberRaw.toLowerCase().includes("house") ||
-    member.terms?.item?.at(-1)?.chamber?.toLowerCase().includes("house");
+  const termList = (Array.isArray(member.terms) ? member.terms : member.terms?.item ?? []) as Array<{ chamber?: string }>;
+  const chamberRaw = (member.chamber as string) ?? termList.at(-1)?.chamber ?? "";
+  const isHouse = chamberRaw.toLowerCase().includes("house");
 
   if (!isHouse) {
     return {
