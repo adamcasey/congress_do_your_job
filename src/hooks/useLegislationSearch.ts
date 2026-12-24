@@ -8,6 +8,7 @@ interface SearchResponse {
   bills: Bill[];
   count: number;
   query: string;
+  grouped?: boolean;
 }
 
 async function fetchLegislationPage(query: string, offset: number): Promise<SearchResponse> {

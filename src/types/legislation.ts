@@ -35,3 +35,11 @@ export interface UseRecentLegislationReturn {
   loading: boolean;
   error: string | null;
 }
+
+export interface FilingHistory {
+  type: Bill["type"];
+  number: string;
+  introducedDate: string;
+  actions: { actionDate: string; text: string }[];
+  incomplete: boolean;
+}

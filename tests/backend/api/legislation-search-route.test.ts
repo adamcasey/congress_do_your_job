@@ -293,6 +293,25 @@ describe("GET /api/v1/legislation/search", () => {
     });
   });
 
+  it.each(["protect college", "protet college"])("groups filings and ranks the headline first for %s", async (query) => {
+    const title = "Protect College Sports Act of 2026";
+    searchBillsByTitleMock.mockResolvedValue([
+      { ...makeBill("An Act to Protect College Infrastructure", "4668"), type: "S",
+        shortTitles: ["IGNITE HBCU Act", "An Act to Protect College Infrastructure"], updateDate: "2026-12-21" },
+      { ...makeBill(title, "9137"), updateDate: "2026-12-02" },
+      { ...makeBill("HBCU Sports Media and Connectivity Program", "11170"),
+        shortTitles: ["Protect College Sports Act of 2026!"], updateDate: "2026-12-03" },
+      { ...makeBill(title, "567"), congress: 118 },
+      makeBill("Protect College Sports Act of 2025", "9"),
+      makeBill("College Access Act", "10"),
+    ]);
+    const url = `https://app.test/api/v1/legislation/search?q=${encodeURIComponent(query)}`;
+    const first = (await (await GET(createRequest(url + "&limit=1"))).json()).data;
+    expect(first).toMatchObject({ count: 5, grouped: true, bills: [{ number: "11170" }] });
+    const rest = (await (await GET(createRequest(url + "&offset=1"))).json()).data;
+    expect(rest.bills.map((bill: { number: string }) => bill.number).sort()).toEqual(["10", "4668", "567", "9"]);
+  });
+
   describe("deduplication", () => {
     it("deduplicates bills with the same congress+type+number", async () => {
       const dupBill = makeBill("Climate Act", "10");

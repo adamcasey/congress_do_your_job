@@ -2,6 +2,7 @@ import { NextRequest } from "next/server";
 import { getBills, getBill, getBillTitles, CongressApiError, getCurrentCongress } from "@/lib/congress-api";
 import { searchBillsByTitle, upsertBillShortTitles } from "@/lib/bill-index";
 import { getOrFetch, buildCacheKey, CacheTTL } from "@/lib/cache";
+import { billHeadline, normalizeTitle } from "@/lib/bill-title";
 import { Bill } from "@/types/congress";
 import { createLogger } from "@/lib/logger";
 import { jsonError, jsonSuccess } from "@/lib/api-response";
@@ -29,75 +30,54 @@ function isAcronymOf(acronym: string, titleTokens: string[]): boolean {
   return false;
 }
 
-/**
- * Score a bill against the search query; higher = more relevant.
- *
- * Scoring tiers (descending priority):
- *   100 – exact official title match
- *    95 – exact short title / popular name match  (mirrors Congress.gov's 10x weight on shortTitles)
- *    90 – official title starts with query phrase
- *    85 – short title contains query phrase
- *    80 – official title contains query phrase
- *  1–70 – word-level: proportion of significant query words found in any title
- *          exact word match > word-prefix match (e.g. "veteran" ≈ "veterans")
- *          acronym match (e.g. "save" → Safeguard American Voter Eligibility)
- */
-function scoreBill(bill: Bill, query: string, queryWords: string[]): number {
-  const title = (bill.title ?? "").toLowerCase();
-  const shortTitles = (bill.shortTitles ?? []).map((t) => t.toLowerCase());
+function withinOneEdit(a: string, b: string): boolean {
+  if (a.length < 4 || b.length < 4 || Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  if (a.length === b.length) return a.slice(i + 1) === b.slice(i + 1);
+  if (a.length < b.length) return a.slice(i) === b.slice(i + 1);
+  return a.slice(i + 1) === b.slice(i);
+}
 
+function titleScore(title: string, query: string, words: string[]): number {
   if (title === query) return 100;
-  if (shortTitles.some((st) => st === query)) return 95;
   if (title.startsWith(query)) return 90;
-  if (shortTitles.some((st) => st.includes(query))) return 85;
   if (title.includes(query)) return 80;
 
-  const significant = queryWords.filter((w) => w.length >= 2 && !TITLE_STOP_WORDS.has(w));
-  const matchWords = significant.length > 0 ? significant : queryWords;
-  if (matchWords.length === 0) return 0;
-
-  // Tokenize all title surfaces (official + short titles) for word-level matching
-  const tokenize = (s: string) => s.split(/[\s\-–,;:()[\]{}'"]+/).filter(Boolean);
-  const allTokens = [
-    ...tokenize(title),
-    ...shortTitles.flatMap(tokenize),
-  ];
-
+  const tokens = title.split(" ").filter(Boolean);
   let score = 0;
-  for (const qw of matchWords) {
-    if (allTokens.some((tw) => tw === qw)) {
-      score += 1;
-    } else if (allTokens.some((tw) => tw.startsWith(qw) || (qw.startsWith(tw) && tw.length >= 4))) {
-      score += 0.6;
-    } else if (isAcronymOf(qw, tokenize(title))) {
-      score += 0.9;
-    }
+  for (const word of words) {
+    if (tokens.includes(word)) score += 1;
+    else if (isAcronymOf(word, tokens)) score += 0.9;
+    else if (tokens.some((t) => t.startsWith(word) || (t.length >= 4 && word.startsWith(t)))) score += 0.7;
+    else if (tokens.some((t) => withinOneEdit(word, t))) score += 0.6;
   }
-
-  if (score === 0) return 0;
-  return Math.max(1, Math.round((score / matchWords.length) * 70));
+  return 70 * score / words.length;
 }
 
-/** Re-rank bills so that title-matching results surface first.
- *  Bills with equal relevance are sub-sorted by updateDate descending. */
-function rankBills(bills: Bill[], query: string): Bill[] {
-  const q = query.toLowerCase().trim();
-  const qWords = q.split(/\s+/).filter(Boolean);
-  return [...bills].sort((a, b) => {
-    const scoreDiff = scoreBill(b, q, qWords) - scoreBill(a, q, qWords);
-    if (scoreDiff !== 0) return scoreDiff;
-    const aDate = a.updateDate ? new Date(a.updateDate).getTime() : 0;
-    const bDate = b.updateDate ? new Date(b.updateDate).getTime() : 0;
-    return bDate - aDate;
-  });
-}
+function rankAndGroup(bills: Bill[], query: string): Bill[] {
+  const tokens = query.split(" ");
+  const significant = tokens.filter((word) => word.length >= 2 && !TITLE_STOP_WORDS.has(word));
+  const words = significant.length ? significant : tokens;
+  const ranked = bills.map((bill) => {
+    const headline = normalizeTitle(billHeadline(bill));
+    const visible = titleScore(headline, query, words);
+    const alternatives = [bill.title, ...(bill.shortTitles ?? [])];
+    const score = visible > 0 ? 100 + visible : Math.max(
+      0, ...alternatives.map((title) => titleScore(normalizeTitle(title ?? ""), query, words)),
+    );
+    return { bill, headline, score };
+  }).sort((a, b) => b.score - a.score
+    || (b.bill.updateDate ?? "").localeCompare(a.bill.updateDate ?? "")
+    || a.bill.type.localeCompare(b.bill.type) || a.bill.number.localeCompare(b.bill.number));
 
-/** Strip punctuation so queries like "Protecting our Communities..." still match cleanly. */
-function normalizeQuery(q: string): string {
-  return q
-    .replace(/[^a-z0-9\s]/gi, " ")
-    .replace(/\s+/g, " ")
-    .trim();
+  const seen = new Set<string>();
+  return ranked.filter(({ bill, headline }) => {
+    const key = JSON.stringify([bill.congress, headline || [bill.type, bill.number]]);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  }).map(({ bill }) => bill);
 }
 
 /** Bill number patterns for direct lookup (e.g. "HR 1234", "S 5", "H.J.Res 45"). */
@@ -152,7 +132,7 @@ interface RankedBatch {
  *   - If q matches a bill number pattern (e.g. "HR 1234"), performs a direct
  *     Congress.gov lookup first.
  *   - Otherwise queries the local bill_index MongoDB collection by title.
- *     Results are re-ranked with scoreBill() so exact title matches surface first.
+ *     Results are re-ranked by displayed headline so exact title matches surface first.
  *   - All "Load More" pages read from the same Redis-cached ranked batch —
  *     no repeated DB queries per page.
  *
@@ -209,14 +189,14 @@ export async function GET(request: NextRequest) {
       }
 
       // 2. Title search via local bill_index MongoDB collection.
-      const normalizedQ = normalizeQuery(q.toLowerCase());
+      const normalizedQ = normalizeTitle(q);
       const searchQuery = normalizedQ.length >= 2 ? normalizedQ : q;
 
       // Cache the full ranked batch keyed by query only (not per-page).
       // All "Load More" pages slice from this same cached array.
       const rankCacheKey = buildCacheKey(
         "legislation",
-        "ranked",
+        "ranked-headlines-v1",
         `${congress}-${encodeURIComponent(searchQuery)}`,
       );
 
@@ -224,8 +204,8 @@ export async function GET(request: NextRequest) {
         rankCacheKey,
         async () => {
           const bills = await searchBillsByTitle(searchQuery, 100);
-          const deduped = deduplicateBills(bills);
-          return { rankedBills: rankBills(deduped, q), fetchedCount: deduped.length };
+          const rankedBills = rankAndGroup(deduplicateBills(bills), searchQuery);
+          return { rankedBills, fetchedCount: rankedBills.length };
         },
         CacheTTL.LEGISLATIVE_DATA,
       );
@@ -238,7 +218,7 @@ export async function GET(request: NextRequest) {
       const pageBills = rankedBills.slice(offset, offset + limit);
 
       return jsonSuccess(
-        { bills: pageBills, count: fetchedCount, query: q },
+        { bills: pageBills, count: fetchedCount, query: q, grouped: true },
         {
           headers: {
             "X-Cache-Status": batchResult.status,

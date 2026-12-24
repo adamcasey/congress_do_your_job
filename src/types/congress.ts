@@ -8,6 +8,7 @@ export interface CongressApiResponse<T> {
   bills?: T[];
   summaries?: Summary[];
   titles?: BillTitle[];
+  actions?: Action[];
   amendments?: T[];
   member?: T;
   members?: T[];

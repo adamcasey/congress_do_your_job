@@ -15,6 +15,7 @@
  *   - Fetching recent bills for browsing (no query)
  */
 
+import { billHeadline, normalizeTitle } from "./bill-title";
 import { getCollection } from "@/lib/mongodb";
 import { Bill, BillType, Chamber } from "@/types/congress";
 import { Document, WithId } from "mongodb";
@@ -80,7 +81,7 @@ function billToDoc(bill: Bill): Omit<BillIndexDoc, "_id"> {
     billNumber: bill.number,
     congress: bill.congress,
     title: bill.title ?? "",
-    shortTitles: bill.shortTitles ?? [],
+    ...(bill.shortTitles?.length && { shortTitles: bill.shortTitles }),
     originChamber: bill.originChamber ?? "",
     introducedDate: bill.introducedDate ?? "",
     updateDate: bill.updateDate ?? "",
@@ -136,14 +137,6 @@ export async function upsertBills(bills: Bill[]): Promise<number> {
   return count;
 }
 
-/**
- * Search bills by title using MongoDB text search.
- * Returns up to `limit` bills, sorted by text relevance score.
- *
- * Strategy:
- *   1. For multi-word queries, try exact phrase search first ("SAVE Act")
- *   2. If that yields nothing, fall back to individual word matching (SAVE AND Act)
- */
 export async function searchBillsByTitle(query: string, limit: number = 100): Promise<Bill[]> {
   await ensureIndexes();
   const col = await getCollection<BillIndexDoc>(COLLECTION);
@@ -158,13 +151,25 @@ export async function searchBillsByTitle(query: string, limit: number = 100): Pr
       .limit(limit)
       .toArray();
 
-  if (query.includes(" ")) {
-    const phraseResults = await runSearch(`"${query}"`);
-    if (phraseResults.length > 0) return phraseResults.map(docToBill);
-  }
+  const searches = [runSearch(query)];
+  if (query.includes(" ")) searches.push(runSearch(`"${query}"`));
+  return (await Promise.all(searches)).flat().map(docToBill);
+}
 
-  const wordResults = await runSearch(query);
-  return wordResults.map(docToBill);
+/** Resolve against the whole Congress, including older index rows without a derived headline field. */
+export async function getBillFilings(congress: number, type: string, number: string): Promise<Bill[]> {
+  const col = await getCollection<BillIndexDoc>(COLLECTION);
+  const selected = await col.findOne({ congress, billType: type.toUpperCase(), billNumber: number });
+  if (!selected) return [];
+  const bill = docToBill(selected);
+  const headline = normalizeTitle(billHeadline(bill));
+  if (!headline) return [bill];
+
+  // The longest normalized token narrows the scan without excluding punctuation variants.
+  const token = headline.split(" ").reduce((a, b) => a.length >= b.length ? a : b);
+  const containsToken = new RegExp(token, "i");
+  const matches = await col.find({ congress, $or: [{ title: containsToken }, { shortTitles: containsToken }] }).toArray();
+  return matches.map(docToBill).filter((candidate) => normalizeTitle(billHeadline(candidate)) === headline);
 }
 
 /**

@@ -1,13 +1,13 @@
 "use client";
 
-import { Bill } from "@/types/congress";
+import { FilingTimeline } from "./FilingTimeline";
 import { BillTimeline } from "./BillTimeline";
 import { Modal } from "@/components/ui/Modal";
 import { useBillDetails, useBillSummary, useBillTitles } from "@/hooks";
 import { formatDate, stripHtmlTags, extractSentences } from "@/utils/dates";
 import type { BillDetailModalProps } from "./types";
 
-export function BillDetailModal({ bill, onClose }: BillDetailModalProps) {
+export function BillDetailModal({ bill, grouped, onClose }: BillDetailModalProps) {
   const { data: billDetails, loading: loadingDetails } = useBillDetails({
     billType: bill.type,
     billNumber: bill.number,
@@ -87,11 +87,12 @@ export function BillDetailModal({ bill, onClose }: BillDetailModalProps) {
               )}
             </div>
           </div>
-          <BillTimeline bill={billDetails} />
+          {!grouped && <BillTimeline bill={billDetails} />}
         </div>
       ) : (
         <p className="text-sm text-slate-600">Failed to load bill details.</p>
       )}
+      {grouped && <FilingTimeline bill={bill} />}
     </Modal>
   );
 }

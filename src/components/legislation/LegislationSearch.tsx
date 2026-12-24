@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { billHeadline } from "@/lib/bill-title";
 import { Bill } from "@/types/congress";
 import { BillDetailModal } from "./BillDetailModal";
 import { useDebounce, useLegislationSearch } from "@/hooks";
@@ -29,7 +30,7 @@ function getBillStatus(bill: Bill): { label: string; classes: string } {
 
 export function LegislationSearch() {
   const [query, setQuery] = useState("");
-  const [selectedBill, setSelectedBill] = useState<Bill | null>(null);
+  const [selectedBill, setSelectedBill] = useState<{ bill: Bill; grouped: boolean } | null>(null);
 
   const debouncedQuery = useDebounce(query, 400);
 
@@ -52,7 +53,7 @@ export function LegislationSearch() {
   };
 
   const handleExplain = (bill: Bill) => {
-    setSelectedBill(bill);
+    setSelectedBill({ bill, grouped: data?.pages[0]?.grouped === true });
   };
 
   const handleCloseModal = () => {
@@ -138,22 +139,11 @@ export function LegislationSearch() {
                         {status.label}
                       </span>
                     </div>
-                    {bill.shortTitles && bill.shortTitles.length > 0 ? (
-                      (() => {
-                        const sorted = [...bill.shortTitles].sort((a, b) => a.length - b.length);
-                        const acronym = sorted[0];
-                        const fullShortTitle = sorted.length > 1 ? sorted[sorted.length - 1] : null;
-                        return (
-                          <>
-                            <h3 className="mt-1 text-sm font-bold leading-snug text-slate-900">{acronym}</h3>
-                            {fullShortTitle && (
-                              <p className="mt-0.5 text-xs leading-snug text-slate-500">{fullShortTitle}</p>
-                            )}
-                          </>
-                        );
-                      })()
-                    ) : (
-                      <h3 className="mt-1 text-sm font-semibold leading-snug text-slate-900">{bill.title}</h3>
+                    <h3 className="mt-1 text-sm font-bold leading-snug text-slate-900">{billHeadline(bill)}</h3>
+                    {bill.shortTitles && bill.shortTitles.length > 1 && (
+                      <p className="mt-0.5 text-xs leading-snug text-slate-500">
+                        {bill.shortTitles.reduce((longest, title) => title.length >= longest.length ? title : longest)}
+                      </p>
                     )}
                     {bill.latestAction && (
                       <p className="mt-2 text-xs text-slate-600">
@@ -197,7 +187,7 @@ export function LegislationSearch() {
       )}
 
       {/* Bill detail modal */}
-      {selectedBill && <BillDetailModal bill={selectedBill} onClose={handleCloseModal} />}
+      {selectedBill && <BillDetailModal bill={selectedBill.bill} grouped={selectedBill.grouped} onClose={handleCloseModal} />}
     </div>
   );
 }

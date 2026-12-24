@@ -2,6 +2,7 @@ import type { Bill } from "@/types/congress";
 
 export interface BillDetailModalProps {
   bill: Bill;
+  grouped?: boolean;
   onClose: () => void;
 }
 
